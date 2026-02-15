@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inventario Master v1.0</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div id="login-section" class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-600 to-indigo-800">
+        <div class="bg-white p-10 rounded-2xl shadow-2xl w-full max-w-md">
+            <div class="text-center mb-8">
+                <i class="fas fa-boxes text-5xl text-blue-600 mb-4"></i>
+                <h2 class="text-3xl font-bold text-slate-800">Bienvenido</h2>
+                <p class="text-slate-500">Selecciona tu rol para ingresar</p>
+            </div>
+            <select id="role-selector" class="w-full p-3 border-2 border-slate-200 rounded-xl mb-6 focus:border-blue-500 outline-none transition-all">
+                <option value="admin">Administrador (Control Total)</option>
+                <option value="empleado">Empleado (Solo Movimientos)</option>
+            </select>
+            <button onclick="login()" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-xl shadow-lg transition-all transform hover:scale-[1.02]">
+                Ingresar al Sistema
+            </button>
+        </div>
+    </div>
+
+    <div id="dashboard-section" class="hidden min-h-screen flex flex-col">
+        <nav class="bg-white shadow-sm border-b border-slate-200 px-8 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fas fa-warehouse text-blue-600 text-2xl"></i>
+                <span class="text-xl font-bold tracking-tight">STOCK<span class="text-blue-600">FLOW</span></span>
+            </div>
+            <div class="flex items-center gap-4">
+                <span id="user-display" class="bg-blue-50 text-blue-700 px-4 py-1 rounded-full text-sm font-semibold"></span>
+                <button onclick="logout()" class="text-slate-400 hover:text-red-500 transition-colors"><i class="fas fa-sign-out-alt"></i></button>
+            </div>
+        </nav>
+
+        <main class="p-8 flex-1">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold mb-4">Resumen de Stock</h3>
+                        <canvas id="stockChart" height="250"></canvas>
+                    </div>
+                    
+                    <div id="admin-actions" class="hidden bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                        <h3 class="text-lg font-bold mb-4">Acciones de Admin</h3>
+                        <button onclick="openModal()" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white p-3 rounded-xl font-medium mb-3">
+                            <i class="fas fa-plus mr-2"></i> Nuevo Producto
+                        </button>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2">
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+                        <div class="p-6 border-b border-slate-50 flex justify-between items-center">
+                            <h3 class="text-lg font-bold">Inventario General</h3>
+                            <div class="flex gap-2" id="category-filters">
+                                </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left">
+                                <thead class="bg-slate-50 text-slate-500 uppercase text-xs font-bold">
+                                    <tr>
+                                        <th class="px-6 py-4">Producto</th>
+                                        <th class="px-6 py-4">Categoría</th>
+                                        <th class="px-6 py-4">Stock</th>
+                                        <th class="px-6 py-4 text-center">Acciones</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="inventory-table" class="divide-y divide-slate-100"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="product-modal" class="hidden fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center z-50">
+        <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md">
+            <h2 id="modal-title" class="text-2xl font-bold mb-6">Nuevo Producto</h2>
+            <input type="hidden" id="edit-index">
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1">Nombre</label>
+                    <input type="text" id="prod-name" class="w-full p-2 border rounded-lg outline-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Categoría</label>
+                    <input type="text" id="prod-category" placeholder="Ej: Electrónica, Aseo..." class="w-full p-2 border rounded-lg outline-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-1">Stock Inicial</label>
+                    <input type="number" id="prod-stock" class="w-full p-2 border rounded-lg outline-blue-500">
+                </div>
+                <div class="flex gap-3 mt-6">
+                    <button onclick="closeModal()" class="flex-1 py-2 text-slate-500 font-medium">Cancelar</button>
+                    <button onclick="saveProduct()" class="flex-1 bg-blue-600 text-white py-2 rounded-lg font-medium">Guardar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
